@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A subpower bound on the doublings needed for Hadamard orders},pdfauthor={Jeffery Kline}}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathcal C}
+\title{A subpower bound on the doublings needed for Hadamard orders}
+\author{Jeffery Kline}
+\date{Version 0.1.0, 4 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For odd $m$, let $\tau(m)$ be the fewest times $m$ must be doubled to obtain the order of a real Hadamard matrix. We give an elementary construction proving $\tau(m)\leq\exp(O(\sqrt{\log\log m}))$. In particular, every fixed positive power of $\log m$ eventually exceeds $\tau(m)$. We construct a square binary paraunitary matrix of length $a+b$ and width $2D^2$ from two such matrices of lengths $a,b$ and common dyadic width $D$. A known product construction then absorbs many corrections at that same width. Iterating the two operations and accounting for the width at every level gives the bound. Substituting a cyclic shift into the final polynomial matrix produces the ordinary Hadamard matrix.
+\end{abstract}
+
+\section{The bound}
+A real Hadamard matrix is a square sign matrix $H$ satisfying $HH^{\mathsf T}=nI$, where $n$ is its order. For odd positive $m$, write $\tau(m)=\min\{t\geq0: 2^tm\text{ is a Hadamard order}\}$, with $t$ integral. The Hadamard conjecture would give $\tau(m)\leq2$. Throughout the proof $\log$ denotes $\log_2$.
+\begin{theorem}\label{thm}
+For an absolute constant $C$ and every sufficiently large odd $m$,
+\[
+ \tau(m)\leq 2^{C\sqrt{\log\log m}}.
+\]
+In particular $1+\tau(m)=(\log m)^{o(1)}$ on the odd integers.
+\end{theorem}
+
+Seberry Wallis, Craigen and Livinskyi obtained bounds logarithmic in the odd multiplier \cite{wallis,craigen,liv}. De Launey proved a positive-density result for each positive coefficient of $\log m$ \cite{delauney}. Du and Jiang gave a uniform logarithmic bound via complementary sequences \cite{du}. Mark obtained $O(\log m/\log\log m)$ by combining sparse multi-base representations with Craigen's construction \cite{mark}. The preceding paper obtained $O(\sqrt{\log m/\log\log m})$ by choosing several factors within the length of a single complementary quadruple \cite{kline}. Its counting bound applies to that specific family of product lengths. Here a completed approximation supplies the correction in the next level. The elementary starting point is the approximation from below by a power of two.
+
+\section{Adding and multiplying lengths}
+For a real Laurent polynomial matrix write $U^*(z)=U(z^{-1})^{\mathsf T}$. Let $\C_D$ consist of the positive integers $n$ for which there is a $D\times D$ polynomial matrix
+\[
+ U(z)=\sum_{j=0}^{n-1}U_jz^j,\qquad U_j\in\{ -1,1\}^{D\times D},\qquad UU^*=DnI_D .
+\]
+Such matrices are called lapped Hadamard transforms \cite{phoong}; their rows form a binary complete complementary code. Since the matrix is square, $U^*U=DnI_D$ as well, by inversion over $\mathbb R(z)$. We use dyadic widths $D\geq2$. Sylvester's Walsh matrix shows that $1\in\C_D$. Tensoring $U$ with a constant Walsh matrix permits promotion to any larger dyadic width. If $U=[P\ Q]$ is split into two equal groups of columns, then
+$[P+z^n Q\ \ P-z^n Q]$ doubles its length at fixed width, as the two cross terms cancel and the time supports are disjoint.
+
+\begin{lemma}[Sum]\label{sum}
+If $a,b\in\C_D$ then $a+b\in\C_{2D^2}$.
+\end{lemma}
+\begin{proof}
+Choose witnesses $U,V$ of lengths $a,b$. Set $A=U\otimes I_D$, $B=I_D\otimes V$, so $AB=BA$. Form
+\[
+ M=\begin{pmatrix}
+ A&z^a B\\
+ -z^{b-1} B^*&z^{a+b-1} A^*
+ \end{pmatrix}.
+\]
+The top-right block of $MM^*$ is $z^{1-b}(BA-AB)=0$. Both diagonal blocks are $D(a+b)I$.
+
+Index each tensor channel by $(i,j)\in G^2$, $G=\mathbb F_2^{\log D}$. Let $F$ act by the unnormalized Walsh transform on each fiber $i+j=c$, using the first coordinate to order the fiber. Thus $FF^{\mathsf T}=DI$. Fix an output row in fiber $c$ and input column $(p,q)$. For $FA$ only the intermediate row $(c+q,q)$ contributes; for $FB$ only $(p,c+p)$ contributes. The same argument works for $FA^*,FB^*$. Consequently all these blocks have dense sign coefficients throughout their respective supports, including the reversed supports in the adjoints.
+
+Multiply $M$ on the left by $\operatorname{diag}(F,F)$ and on the right by $H_2\otimes I_{D^2}$, with $H_2$ the two-by-two Walsh matrix. In every entry of the top half the two time intervals are $[0,a)$ and $[a,a+b)$. In the bottom half they are $[0,b)$ and $[b,a+b)$. Thus each coefficient is a single sign, and the final Gram matrix is $2D^2(a+b)I$.
+\end{proof}
+
+Phoong and Lin considered addition of lengths at width $2D$ \cite[Section~4, p.~VI-510]{phoong}. In the unnumbered display for $E_1$ at the foot of that page, put $X=A(z)$ and $Y=z^{-a}C(z)$, with input lengths $a$ and $b$. The upper-right block of $E_1^*E_1$ is
+\[
+ (X+Y)^*(-X+Y)+(-X+Y)^*(X+Y)=2(Y^*Y-X^*X)=2D(b-a)I .
+\]
+Thus, as printed, this display requires equal input lengths. Whether another construction gives width $2D$ for arbitrary $a,b\in\C_D$ remains a separate question. Lemma~\ref{sum} gives width $2D^2$ for all such inputs.
+
+Theorem~5 of the preprint version of \cite{shen} combines two complete codes into $D$ mutually orthogonal sets of $2D$ sequences at length $a+b$. Chen had previously constructed complementary sets of flexible non-dyadic lengths \cite{chen}.
+
+\begin{lemma}[Delayed product]\label{prod}
+If $l,n\in\C_D$ then $Dln\in\C_D$.
+\end{lemma}
+\begin{proof}
+For witnesses $U,V$, take $U(z^{Dn})\operatorname{diag}(z^{jn})_{0\leq j<D}V(z)$. Its Gram matrix is $D^2lnI$. Each exponent below $Dln$ has a unique expansion $sDn+jn+t$, with $0\leq s<l$, $0\leq j<D$, $0\leq t<n$. Hence each coefficient is one product of signs.
+\end{proof}
+This fixed-width length rule is already a single-block case of Das, Majhi, Budišin and Liu's Theorem~1, equation~(19), with a different ordering of the digits \cite{das}. Paraunitary seed constructions and their recursion are also developed in \cite{wang}.
+
+\section{A quantitative iteration}
+Fix an integer $b\geq4$. Level $i$ uses a precision $J_i$, a width $D_i=2^{e_i}$, and a number $T_i$ of available binary places. Set
+\begin{align*}
+ J_i&=b^i,&e_0&=1,& e_i&=2e_{i-1}+1=2^{i+1}-1,\\
+ T_0&=0,&&& T_i&=b(T_{i-1}+J_i+1+e_i)\quad(i\geq1).
+\end{align*}
+Dividing the recurrence by $b^i$ and summing gives
+\begin{equation}\label{cost}
+ T_i/b^i=ib+\sum_{j=1}^i 2^{j+1}/b^{j-1}\le ib+8.
+\end{equation}
+
+\begin{lemma}\label{approx}
+For each $i$ and each real $1\le y<2$, there exists $P$ such that
+\[
+  (1-2^{-J_i})y\le P\le y,\qquad 2^{T_i}P\in\C_{D_i}.
+\]
+\end{lemma}
+\begin{proof}
+At level zero use $P=1$. For the induction start $P=1$ and put $\delta=y/P-1$. While $\delta>2^{-J_i}$, choose the least power of two $A$ with $A\delta\ge2^{T_{i-1}}$. Since $\delta<1$, $A$ is an integer. We have
+\[
+ 1\le A\delta/2^{T_{i-1}}<2,\qquad \log A\le T_{i-1}+J_i+1.
+\]
+Apply the previous level to this normalized residual. Multiplying its approximant by $2^{T_{i-1}}$ gives $g\in\C_{D_{i-1}}$ with
+$(1-2^{-J_{i-1}})A\delta\le g\le A\delta$.
+Replace $P$ by $P(1+g/A)$. The new residual satisfies
+\[
+ 0\le\delta'=\frac{\delta-g/A}{1+g/A}\le 2^{-J_{i-1}}\delta.
+\]
+There are at most $b$ corrections because $bJ_{i-1}=J_i$. At termination $P=y/(1+\delta)\ge(1-2^{-J_i})y$.
+
+The length $A$ is available at width $D_{i-1}$ by doubling. Lemma~\ref{sum} gives $A+g$ at width $D_i$. Starting from length one at width $D_i$, Lemma~\ref{prod} multiplies the running length by $D_i(A+g)$ per correction. The resulting length equals $2^s P$, where $s$ is the sum of $e_i+\log A$ over all corrections. We have $s\le T_i$, including the case of no corrections. Another $T_i-s$ length doublings finish the proof.
+\end{proof}
+
+\section{Exact representation and the Hadamard matrix}
+Put $L=\lfloor\log m\rfloor$ and $k=\lfloor\log_b L\rfloor$ for $m$ sufficiently large. For a positive integer remainder $x\leq m$ choose the largest $i$ for which $T_i\leq B=\lfloor\log x\rfloor$. Such an $i$ exists and is at most $k$, since $T_i\geq b^i$ for $i\geq1$. Apply Lemma~\ref{approx} to $y=x/2^B$. The integer $u=2^B P$ lies in $\C_{D_i}$ by doubling and satisfies $0\leq x-u\leq x2^{-J_i}$. Thus either subtraction finishes the representation, or the floored binary logarithm drops by at least $J_i$.
+
+In the band $T_i\leq B<T_{i+1}$ there are at most $1+T_{i+1}/J_i$ subtractions, including the one that exits the band. Equation~\eqref{cost} bounds this by $1+b((i+1)b+8)$. The whole representation therefore uses $d=O((k+1)^2 b^2)$ positive summands of width at most $D_k$, with an absolute implied constant.
+
+Promote the summands to width $D_k$ and add them with a balanced binary tree of depth $\lceil\log d\rceil$. At a level with an unpaired input, promote it to the next width by tensoring with a constant Walsh matrix. At every level the width exponent moves from $e$ to $2e+1$, so the final width has exponent
+\[
+ e_{\rm out}=2^{\lceil\log d\rceil}(e_k+1)-1\le 2d(e_k+1).
+\]
+We now have $m\in\C_{2^{e_{\rm out}}}$. Use the block-circulant transfer of Phoong and Chang \cite[eq.~(17)]{chang}. Substitute the real cyclic shift matrix of order $m$ for $z$. Its first $m$ powers partition all matrix positions, so every polynomial entry becomes a full sign circulant. Transpose implements the Laurent adjoint. The polynomial Gram identity yields a real Hadamard matrix of order $2^{e_{\rm out}}m$.
+
+Choose $b=\max(4,2^{\lceil\sqrt{\log(L+2)}\rceil})$. Then $k\leq\sqrt{\log(L+2)}$, and
+\[
+ \tau(m)\leq e_{\rm out}=O\big((k+1)^2 b^2 2^k\big)
+     =2^{O(\sqrt{\log(L+2)})}.
+\]
+All constants used to choose $b$ and $k$ here are absolute, proving Theorem~\ref{thm}. A bound independent of $m$ remains open.
+
+\begin{corollary}
+For all sufficiently large $x$, every interval $(y,y+\exp(\exp(C'\sqrt{\log\log x}))]$, $0\le y\le x$, contains a Hadamard order, for an absolute $C'$.
+\end{corollary}
+\begin{proof}
+Set $T=\max_{q\le 2x,\ q\text{ odd}}\tau(q)$. By doubling, all the orders $2^Tq$ on this odd grid exist. The first above $y$ has $q\leq y/2^T+2\leq2x$ and exceeds $y$ by at most $2^{T+1}$. Apply Theorem~\ref{thm}. This is the grid argument used by Brent, Osborn and Smith and by Mark \cite{bos,mark}.
+\end{proof}
+Brent, Osborn and Smith credit an unpublished manuscript of W.~D.~Smith with a gap bound $O_\epsilon(x^\epsilon)$ for every fixed $\epsilon>0$ \cite[Section~2]{bos}. The strength of the unavailable manuscript beyond that attribution is unresolved.
+
+\paragraph{Verification and role of AI.} The accompanying integer checker tests the unequal-length addition, delayed product, binary coefficients, row correlations and circulant substitution. It includes a one-sign negative control. AI assisted in developing the construction, the quantitative argument, the source comparisons, and the exposition under the author's direction. Internal AI reviews checked the principal identities and the rate calculation. Independent expert review is pending.
+
+\begin{thebibliography}{99}
+\bibitem{chen} C.-Y. Chen, \href{https://doi.org/10.1109/TIT.2016.2613994}{Complementary sets of non-power-of-two length for peak-to-average power ratio reduction in OFDM}, IEEE Trans. Inform. Theory (2016).
+\bibitem{craigen} R. Craigen, \href{https://doi.org/10.1016/0097-3165(95)90002-0}{Signed groups, sequences, and the asymptotic existence of Hadamard matrices} (1995).
+\bibitem{das} S. Das, S. Majhi, S. Budi\v{s}in and Z. Liu, \href{https://doi.org/10.1109/TSP.2019.2908137}{A new construction framework for polyphase complete complementary codes with various lengths} (2019).
+\bibitem{delauney} W. de Launey, \href{https://arxiv.org/abs/1003.4001}{On the asymptotic existence of Hadamard matrices}.
+\bibitem{du} C. Du and Y. Jiang, \href{https://arxiv.org/abs/2401.15381}{Golay complementary sequences of arbitrary length and asymptotic existence of Hadamard matrices}.
+\bibitem{bos} R.~P. Brent, J.~H. Osborn and W.~D. Smith, \href{https://arxiv.org/abs/1211.3248}{Lower bounds on maximal determinants of $\{+1,-1\}$ matrices via the probabilistic method}.
+\bibitem{kline} J. Kline, \href{https://doi.org/10.5281/zenodo.24842654}{Hadamard orders $2^t m$ with $t=O(\sqrt{\log m/\log\log m})$}, v0.1.0 (2026).
+\bibitem{liv} I. Livinskyi, \href{https://mspace.lib.umanitoba.ca/server/api/core/bitstreams/46d98169-d70f-4d13-b3c7-a657d0ce68e2/content}{Asymptotic existence of Hadamard matrices}, master's thesis (2012).
+\bibitem{mark} J. Mark, \href{https://aixiv.online/abs/2611.00465}{Sparse multi-base representations and asymptotic existence of Hadamard matrices}, aiXiv:2611.00465 (2026).
+\bibitem{chang} S.-M. Phoong and K.-Y. Chang, \href{https://doi.org/10.1109/TSP.2005.843735}{Antipodal paraunitary matrices and their application to OFDM systems} (2005).
+\bibitem{phoong} S.-M. Phoong and Y.-P. Lin, \href{https://doi.org/10.1109/ICASSP.2003.1201730}{Lapped Hadamard transforms and filter banks}, ICASSP (2003), VI-509--512.
+\bibitem{shen} B. Shen, H. Meng, Y. Yang and Z. Zhou, \href{https://doi.org/10.1007/s10623-022-01112-5}{New constructions of Z-complementary code sets and mutually orthogonal complementary sequence sets} (2022). Earlier \href{https://arxiv.org/abs/2105.10147}{preprint by Shen, Yang and Zhou} (2021), Theorem~5, eq.~(32).
+\bibitem{wang} Z. Wang, D. Ma, G. Gong and E. Xue, \href{https://arxiv.org/abs/2001.04898}{New construction of complementary sequence (or array) sets and complete complementary codes}.
+\bibitem{wallis} J. Seberry Wallis, \href{https://doi.org/10.1016/0097-3165(76)90062-5}{On the existence of Hadamard matrices}, J. Combin. Theory Ser. A 21 (1976), 188--195.
+\end{thebibliography}
+\end{document}

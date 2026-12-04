@@ -1,0 +1,8 @@
+PASS 2003 formula comparison, off-diagonal Gram entry 4
+PASS full integer polynomial Gram, width 4 length 3
+PASS full integer polynomial Gram, width 8 length 3
+PASS full integer polynomial Gram, width 8 length 5
+PASS full integer polynomial Gram, width 128 length 15
+PASS full integer polynomial Gram, width 8 length 120
+PASS full real Hadamard Gram, order 24
+PASS one-sign negative control

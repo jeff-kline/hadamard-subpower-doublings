@@ -1,0 +1,4 @@
+/build/
+/paper/*.aux
+/paper/*.log
+/paper/*.out
