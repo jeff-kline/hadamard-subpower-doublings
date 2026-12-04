@@ -2,7 +2,7 @@
 
 Jeffery Kline
 
-**Private candidate for author review.** Independent expert review is pending.
+**Version 0.1.0 was released as a preprint on 4 December 2026.** Independent expert review is pending. [Tagged release](https://github.com/jeff-kline/hadamard-subpower-doublings/releases/tag/v0.1.0) · [Version DOI](https://doi.org/10.5281/zenodo.24846998) · [All versions](https://doi.org/10.5281/zenodo.24846997) · [Admission record](ADMISSION.md)
 
 For odd $m$, let $\tau(m)$ be the fewest times $m$ must be doubled to obtain the order of a real Hadamard matrix. We give an elementary construction proving $\tau(m)\leq\exp(O(\sqrt{\log\log m}))$. In particular, every fixed positive power of $\log m$ eventually exceeds $\tau(m)$. We construct a square binary paraunitary matrix of length $a+b$ and width $2D^2$ from two such matrices of lengths $a,b$ and common dyadic width $D$. A known product construction then absorbs many corrections at that same width. Iterating the two operations and accounting for the width at every level gives the bound. Substituting a cyclic shift into the final polynomial matrix produces the ordinary Hadamard matrix.
 
@@ -24,6 +24,8 @@ The sources screened yielded no earlier statement of this uniform bound. The man
 
 Run `make paper` to rebuild the paper and `make verify` to check the finite examples. AI assisted with the mathematics, checks and exposition under the author’s direction. The paper proves the asymptotic bound. The finite examples test the construction.
 
-## Candidate and stewardship
+## Citation
 
-Version 0.1.0 is prepared for private review. [Candidate status](ADMISSION.md) · [Citation metadata](CITATION.cff) · [Corrections](CORRECTIONS.md)
+Jeffery Kline. *A subpower bound on the doublings needed for Hadamard orders*. Version 0.1.0, 4 December 2026. [DOI 10.5281/zenodo.24846998](https://doi.org/10.5281/zenodo.24846998)
+
+[Citation metadata](CITATION.cff) · [Corrections and version history](CORRECTIONS.md)
