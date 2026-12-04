@@ -5,3 +5,5 @@ After publication, material changes to the theorem, proof, or priority record sh
 ## 4 December 2026 · v0.1.0
 
 The public release and Zenodo archive preserve the audited preprint. The default-branch citation and title page now give its version DOI. [Tagged release](https://github.com/jeff-kline/hadamard-subpower-doublings/releases/tag/v0.1.0) · [Version DOI](https://doi.org/10.5281/zenodo.24846998) · [Admission record](ADMISSION.md)
+
+Version 0.1.0 was admitted after verification of the archive and the deployed Public Work listing. [Site entry](https://jeff-kline.github.io/#project-hadamard-subpower-doublings)
