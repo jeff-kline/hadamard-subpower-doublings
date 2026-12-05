@@ -11,12 +11,11 @@
 \newcommand{\C}{\mathcal C}
 \title{A subpower bound on the doublings needed for Hadamard orders}
 \author{Jeffery Kline}
-\date{Version 0.1.0, 4 December 2026\\[3pt]
-  \small\href{https://doi.org/10.5281/zenodo.24846998}{DOI 10.5281/zenodo.24846998}}
+\date{Version 0.2.0, 4 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-For odd $m$, let $\tau(m)$ be the fewest times $m$ must be doubled to obtain the order of a real Hadamard matrix. We give an elementary construction proving $\tau(m)\leq\exp(O(\sqrt{\log\log m}))$. In particular, every fixed positive power of $\log m$ eventually exceeds $\tau(m)$. We construct a square binary paraunitary matrix of length $a+b$ and width $2D^2$ from two such matrices of lengths $a,b$ and common dyadic width $D$. A known product construction then absorbs many corrections at that same width. Iterating the two operations and accounting for the width at every level gives the bound. Substituting a cyclic shift into the final polynomial matrix produces the ordinary Hadamard matrix.
+For odd $m$, let $\tau(m)$ be the fewest times $m$ must be doubled to obtain the order of a real Hadamard matrix. We give an elementary construction proving $\tau(m)\leq\exp(O(\sqrt{\log\log m}))$. In particular, every fixed positive power of $\log m$ eventually exceeds $\tau(m)$. We construct a square binary paraunitary matrix of length $a+b$ and width $2D^2$ from two such matrices of lengths $a,b$ and common dyadic width $D$. A known product construction then absorbs many corrections at that same width. Iterating the two operations and accounting for the width at every level gives the bound. Substituting a cyclic shift into the final polynomial matrix produces the ordinary Hadamard matrix. A Lean formalization proves the theorem and its corollary.
 \end{abstract}
 
 \section{The bound}
@@ -28,6 +27,7 @@ For an absolute constant $C$ and every sufficiently large odd $m$,
 \]
 In particular $1+\tau(m)=(\log m)^{o(1)}$ on the odd integers.
 \end{theorem}
+The Lean proof described in Section~\ref{lean} gives $C=26$ for every odd $m\geq4$.
 
 Seberry Wallis, Craigen and Livinskyi obtained bounds logarithmic in the odd multiplier \cite{wallis,craigen,liv}. De Launey proved a positive-density result for each positive coefficient of $\log m$ \cite{delauney}. Du and Jiang gave a uniform logarithmic bound via complementary sequences \cite{du}. Mark obtained $O(\log m/\log\log m)$ by combining sparse multi-base representations with Craigen's construction \cite{mark}. The preceding paper obtained $O(\sqrt{\log m/\log\log m})$ by choosing several factors within the length of a single complementary quadruple \cite{kline}. Its counting bound applies to that specific family of product lengths. Here a completed approximation supplies the correction in the next level. The elementary starting point is the approximation from below by a power of two.
 
@@ -73,7 +73,7 @@ For witnesses $U,V$, take $U(z^{Dn})\operatorname{diag}(z^{jn})_{0\leq j<D}V(z)$
 \end{proof}
 This fixed-width length rule is already a single-block case of Das, Majhi, Budišin and Liu's Theorem~1, equation~(19), with a different ordering of the digits \cite{das}. Paraunitary seed constructions and their recursion are also developed in \cite{wang}.
 
-\section{A quantitative iteration}
+\section{A quantitative iteration}\label{iter}
 Fix an integer $b\geq4$. Level $i$ uses a precision $J_i$, a width $D_i=2^{e_i}$, and a number $T_i$ of available binary places. Set
 \begin{align*}
  J_i&=b^i,&e_0&=1,& e_i&=2e_{i-1}+1=2^{i+1}-1,\\
@@ -106,7 +106,7 @@ There are at most $b$ corrections because $bJ_{i-1}=J_i$. At termination $P=y/(1
 The length $A$ is available at width $D_{i-1}$ by doubling. Lemma~\ref{sum} gives $A+g$ at width $D_i$. Starting from length one at width $D_i$, Lemma~\ref{prod} multiplies the running length by $D_i(A+g)$ per correction. The resulting length equals $2^s P$, where $s$ is the sum of $e_i+\log A$ over all corrections. We have $s\le T_i$, including the case of no corrections. Another $T_i-s$ length doublings finish the proof.
 \end{proof}
 
-\section{Exact representation and the Hadamard matrix}
+\section{Exact representation and the Hadamard matrix}\label{rep}
 Put $L=\lfloor\log m\rfloor$ and $k=\lfloor\log_b L\rfloor$ for $m$ sufficiently large. For a positive integer remainder $x\leq m$ choose the largest $i$ for which $T_i\leq B=\lfloor\log x\rfloor$. Such an $i$ exists and is at most $k$, since $T_i\geq b^i$ for $i\geq1$. Apply Lemma~\ref{approx} to $y=x/2^B$. The integer $u=2^B P$ lies in $\C_{D_i}$ by doubling and satisfies $0\leq x-u\leq x2^{-J_i}$. Thus either subtraction finishes the representation, or the floored binary logarithm drops by at least $J_i$.
 
 In the band $T_i\leq B<T_{i+1}$ there are at most $1+T_{i+1}/J_i$ subtractions, including the one that exits the band. Equation~\eqref{cost} bounds this by $1+b((i+1)b+8)$. The whole representation therefore uses $d=O((k+1)^2 b^2)$ positive summands of width at most $D_k$, with an absolute implied constant.
@@ -132,7 +132,12 @@ Set $T=\max_{q\le 2x,\ q\text{ odd}}\tau(q)$. By doubling, all the orders $2^Tq$
 \end{proof}
 Brent, Osborn and Smith credit an unpublished manuscript of W.~D.~Smith with a gap bound $O_\epsilon(x^\epsilon)$ for every fixed $\epsilon>0$ \cite[Section~2]{bos}. The strength of the unavailable manuscript beyond that attribution is unresolved.
 
-\paragraph{Verification and role of AI.} The accompanying integer checker tests the unequal-length addition, delayed product, binary coefficients, row correlations and circulant substitution. It includes a one-sign negative control. AI assisted in developing the construction, the quantitative argument, the source comparisons, and the exposition under the author's direction. Internal AI reviews checked the principal identities and the rate calculation. Independent expert review is pending.
+\section{Lean formalization}\label{lean}
+The directory \texttt{lean/} of the release repository contains a proof of Theorem~\ref{thm}, the corollary and the lemmas behind them in Lean~4 with Mathlib \cite{lean4,mathlib}. It defines $\C_D$ through the aperiodic correlations of integer sign sequences. Its definitions of a Hadamard order and of $\tau$ are copied from Mark's Lean library \cite{mark} and rest on Mathlib's definition of a Hadamard matrix. The formal statements cover the doubling and promotion steps, Lemmas~\ref{sum} and~\ref{prod}, the circulant transfer, Lemma~\ref{approx}, the representation of Section~\ref{rep}, Theorem~\ref{thm} and the corollary.
+
+The formal proof follows Sections~\ref{iter} and~\ref{rep} with a different final parameter choice: $b=2^c$ and top level $k=c$, where $c=\lceil\sqrt{\log\log m}\rceil+2$. It proves Theorem~\ref{thm} with $C=26$ for every $m\geq4$, without using that $m$ is odd. This explicit bound improves on the bound of about $2\log m$ \cite{wallis} only once $\log\log m$ exceeds about $674$. It proves the corollary with $C'=26$ for every integer $x\geq4$ and every integer $0\leq y\leq x$. Real $x$ and $y$ follow by rounding both down, since an integer exceeding $\lfloor y\rfloor$ exceeds $y$ and the interval length increases with $x$. Each theorem depends only on Lean's standard axioms.
+
+\paragraph{Verification and role of AI.} The accompanying integer checker tests the unequal-length addition, delayed product, binary coefficients, row correlations and circulant substitution. It includes a one-sign negative control. The Lean kernel checks the formal proofs; a process-separated AI review compared the formal statements with this paper. AI assisted the derivations, the computer verification, the literature search and the exposition under the author's direction. Process-separated AI reviews checked the proofs and certificates; they are not independent expert peer review, and no independent human expert has examined the proofs. The release repository records the sources, the reviews and their dispositions.
 
 \begin{thebibliography}{99}
 \bibitem{chen} C.-Y. Chen, \href{https://doi.org/10.1109/TIT.2016.2613994}{Complementary sets of non-power-of-two length for peak-to-average power ratio reduction in OFDM}, IEEE Trans. Inform. Theory (2016).
@@ -142,8 +147,10 @@ Brent, Osborn and Smith credit an unpublished manuscript of W.~D.~Smith with a g
 \bibitem{du} C. Du and Y. Jiang, \href{https://arxiv.org/abs/2401.15381}{Golay complementary sequences of arbitrary length and asymptotic existence of Hadamard matrices}.
 \bibitem{bos} R.~P. Brent, J.~H. Osborn and W.~D. Smith, \href{https://arxiv.org/abs/1211.3248}{Lower bounds on maximal determinants of $\{+1,-1\}$ matrices via the probabilistic method}.
 \bibitem{kline} J. Kline, \href{https://doi.org/10.5281/zenodo.24842654}{Hadamard orders $2^t m$ with $t=O(\sqrt{\log m/\log\log m})$}, v0.1.0 (2026).
+\bibitem{lean4} L. de Moura and S. Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean~4 theorem prover and programming language}, CADE-28, Lecture Notes in Comput. Sci. 12699 (2021).
 \bibitem{liv} I. Livinskyi, \href{https://mspace.lib.umanitoba.ca/server/api/core/bitstreams/46d98169-d70f-4d13-b3c7-a657d0ce68e2/content}{Asymptotic existence of Hadamard matrices}, master's thesis (2012).
 \bibitem{mark} J. Mark, \href{https://aixiv.online/abs/2611.00465}{Sparse multi-base representations and asymptotic existence of Hadamard matrices}, aiXiv:2611.00465 (2026).
+\bibitem{mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, CPP 2020.
 \bibitem{chang} S.-M. Phoong and K.-Y. Chang, \href{https://doi.org/10.1109/TSP.2005.843735}{Antipodal paraunitary matrices and their application to OFDM systems} (2005).
 \bibitem{phoong} S.-M. Phoong and Y.-P. Lin, \href{https://doi.org/10.1109/ICASSP.2003.1201730}{Lapped Hadamard transforms and filter banks}, ICASSP (2003), VI-509--512.
 \bibitem{shen} B. Shen, H. Meng, Y. Yang and Z. Zhou, \href{https://doi.org/10.1007/s10623-022-01112-5}{New constructions of Z-complementary code sets and mutually orthogonal complementary sequence sets} (2022). Earlier \href{https://arxiv.org/abs/2105.10147}{preprint by Shen, Yang and Zhou} (2021), Theorem~5, eq.~(32).

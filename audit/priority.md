@@ -34,3 +34,7 @@ Brent, Osborn and Smith, §2, credit an in-preparation manuscript by W. D. Smith
 ## Final refresh on 4 December 2026
 
 The aiXiv problem feed returned 13 entries, most recently dated November 29. The arXiv title-and-date search returned 19 records for November 2 through December 4. Date-filtered GitHub repository search recovered Mark’s and Kline’s repositories. The unfamiliar sign-matrix asymptotics repository concerned condition numbers. The most-recent Zenodo title search returned 229 records, of which the first 25 were screened. That page missed the predecessor, and a GitHub code query for Craigen missed its positive control in Mark’s repository. No matching all-odd subpower bound was identified. [aiXiv feed](https://aixiv.online/problems/asymptotic-existence-of-hadamard-matrices) · [Mark’s repository](https://github.com/L-iet/HadamardBound) · [Predecessor DOI](https://doi.org/10.5281/zenodo.24842654)
+
+## Version 0.2.0 rescan on 4 December 2026
+
+Version 0.2.0 adds a formalization and explicit constants; it makes no new priority claim. GitHub repository searches for "hadamard doublings" and "hadamard asymptotic existence" returned no repositories. Code searches for "paraunitary hadamard" and "asymptotic existence of Hadamard" returned audio code, known sources (including Du and Jiang's repository) and a general survey of the Hadamard conjecture updated on December 4; none states a subpower bound. The aiXiv problem feed's most recent entry remained dated November 29.

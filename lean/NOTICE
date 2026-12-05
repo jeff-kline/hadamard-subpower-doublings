@@ -1,0 +1,7 @@
+Lean formalization of "A subpower bound on the doublings needed for Hadamard orders"
+Copyright 2026 Jeffery Kline
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+Subpower/Basic.lean is copied from github.com/L-iet/HadamardBound,
+Copyright 2026 Joshua Mark, Apache License 2.0; only the namespace changed.
+AI assistance: the Lean sources are written with Claude (Anthropic).

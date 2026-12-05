@@ -1,6 +1,18 @@
 # Admission record
 
-Current verdict: ADMITTED
+Current verdict: ADMITTED for version 0.1.0. Version 0.2.0 is a release candidate and is not yet admitted.
+
+## Version 0.2.0 candidate
+
+The author approved the new abstract sentence, README text and Section 5 on 4 December 2026. The intended DOI route is the GitHub–Zenodo integration used for version 0.1.0.
+
+| Gate | Candidate status |
+|---|---|
+| P1 · Prior work and credit | Pass. Version 0.2.0 makes no new priority claim; a rescan found no conflicting work. Mark's Lean definitions are credited in the paper and in `lean/NOTICE`. [Priority record](audit/priority.md) |
+| A1 · Claims and proof | Pass. The theorem, lemma and corollary statements of version 0.1.0 are unchanged. A process-separated AI review found every Lean statement equal to or stronger than its paper counterpart; its findings were resolved as documentation. [Lean statement review](audit/lean-fidelity.md) |
+| R1 · Reproducibility and archive | Pending. The Lean axiom report is pinned in `evidence/lean.txt`. Continuous integration in this repository must pass `make verify` and `make lean` on the candidate commit before the tag. [Verification](VERIFICATION.md) |
+
+## Version 0.1.0
 
 Version 0.1.0 was released, archived and admitted on 4 December 2026 under the project's public research standard. Admission records the release checks below. Independent expert peer review and external certification of correctness remain outstanding. [Public research standard](https://jeff-kline.github.io/posts/research-program/index.html)
 
