@@ -2,7 +2,7 @@
 
 Jeffery Kline
 
-**Status: version 0.2.0 release candidate, 4 December 2026.** It adds a Lean formalization and explicit constants to version 0.1.0, which was admitted on 4 December 2026. Independent expert review is pending. [Version 0.1.0](https://github.com/jeff-kline/hadamard-subpower-doublings/releases/tag/v0.1.0) · [Version 0.1.0 DOI](https://doi.org/10.5281/zenodo.24846998) · [All versions](https://doi.org/10.5281/zenodo.24846997) · [Admission record](ADMISSION.md)
+**Status: version 0.2.0 admitted 4 December 2026.** Independent expert review is pending. [Tagged preprint](https://github.com/jeff-kline/hadamard-subpower-doublings/releases/tag/v0.2.0) · [Version DOI](https://doi.org/10.5281/zenodo.24851448) · [All versions](https://doi.org/10.5281/zenodo.24846997) · [Admission record](ADMISSION.md)
 
 For odd $m$, let $\tau(m)$ be the fewest times $m$ must be doubled to obtain the order of a real Hadamard matrix. We give an elementary construction proving $\tau(m)\leq\exp(O(\sqrt{\log\log m}))$. In particular, every fixed positive power of $\log m$ eventually exceeds $\tau(m)$. We construct a square binary paraunitary matrix of length $a+b$ and width $2D^2$ from two such matrices of lengths $a,b$ and common dyadic width $D$. A known product construction then absorbs many corrections at that same width. Iterating the two operations and accounting for the width at every level gives the bound. Substituting a cyclic shift into the final polynomial matrix produces the ordinary Hadamard matrix. A Lean formalization proves the theorem and its corollary.
 
@@ -39,6 +39,6 @@ The Lean files in `lean/` are licensed under Apache-2.0 because they include cod
 
 ## Citation
 
-Jeffery Kline. *A subpower bound on the doublings needed for Hadamard orders*. Version 0.1.0, 4 December 2026. [DOI 10.5281/zenodo.24846998](https://doi.org/10.5281/zenodo.24846998)
+Jeffery Kline. *A subpower bound on the doublings needed for Hadamard orders*. Version 0.2.0, 4 December 2026. [DOI 10.5281/zenodo.24851448](https://doi.org/10.5281/zenodo.24851448)
 
 [Citation metadata](CITATION.cff) · [Corrections and version history](CORRECTIONS.md)

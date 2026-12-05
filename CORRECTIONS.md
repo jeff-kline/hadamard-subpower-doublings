@@ -2,7 +2,9 @@
 
 After publication, material changes to the theorem, proof, or priority record should receive a dated explanation, an identifiable version and a link to the affected release. A withdrawal should explain which conclusions are affected. Prior public versions should remain available with their correction notices.
 
-## 4 December 2026 · v0.2.0 (candidate)
+## 4 December 2026 · v0.2.0
+
+Version 0.2.0 was released, archived and admitted after verification of the archive and the updated Public Work listing. The default-branch citation and title page give its version DOI; the tagged files retain their candidate wording. [Tagged release](https://github.com/jeff-kline/hadamard-subpower-doublings/releases/tag/v0.2.0) · [Version DOI](https://doi.org/10.5281/zenodo.24851448) · [Site entry](https://jeff-kline.github.io/#project-hadamard-subpower-doublings)
 
 Version 0.2.0 adds a Lean formalization of Theorem 1, Corollary 5 and the lemmas behind them in `lean/`, with explicit constants $C=C'=26$ for every $m\geq4$ and $x\geq4$. The paper gains Section 5 on the formalization, a sentence after Theorem 1 and in the abstract, citations for Lean and Mathlib, and the standard statement on the role of AI. No theorem, lemma or proof of version 0.1.0 changed. [Lean statement review](audit/lean-fidelity.md)
 

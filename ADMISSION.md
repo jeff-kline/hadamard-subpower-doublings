@@ -1,20 +1,33 @@
 # Admission record
 
-Current verdict: ADMITTED for version 0.1.0. Version 0.2.0 is a release candidate and is not yet admitted.
+Current verdict: ADMITTED
 
-## Version 0.2.0 candidate
+Version 0.2.0 was released, archived and admitted on 4 December 2026 under the project's public research standard. It adds a Lean formalization and explicit constants to version 0.1.0; the theorems, lemmas and proofs of version 0.1.0 are unchanged. Admission records the release checks below. Independent expert peer review and external certification of correctness remain outstanding. [Public research standard](https://jeff-kline.github.io/posts/research-program/index.html)
 
-The author approved the new abstract sentence, README text and Section 5 on 4 December 2026. The intended DOI route is the GitHub–Zenodo integration used for version 0.1.0.
+## Version 0.2.0
 
-| Gate | Candidate status |
+| Gate | Decision and evidence |
 |---|---|
-| P1 · Prior work and credit | Pass. Version 0.2.0 makes no new priority claim; a rescan found no conflicting work. Mark's Lean definitions are credited in the paper and in `lean/NOTICE`. [Priority record](audit/priority.md) |
-| A1 · Claims and proof | Pass. The theorem, lemma and corollary statements of version 0.1.0 are unchanged. A process-separated AI review found every Lean statement equal to or stronger than its paper counterpart; its findings were resolved as documentation. [Lean statement review](audit/lean-fidelity.md) |
-| R1 · Reproducibility and archive | Pending. The Lean axiom report is pinned in `evidence/lean.txt`. Continuous integration in this repository must pass `make verify` and `make lean` on the candidate commit before the tag. [Verification](VERIFICATION.md) |
+| P1 · Prior work and credit | Pass. Version 0.2.0 makes no new priority claim; a rescan before the tag found no conflicting work. Mark's Lean definitions are credited in the paper and in `lean/NOTICE`. [Priority record](audit/priority.md) |
+| A1 · Claims and proof | Pass. The author approved the new abstract sentence, README text and Section 5. A process-separated AI review found every Lean statement equal to or stronger than its paper counterpart; its findings were resolved as documentation. The abstract does not state the explicit constant, which matters only for astronomically large multipliers. [Lean statement review](audit/lean-fidelity.md) |
+| R1 · Reproducibility and archive | Pass. Continuous integration passed `make verify` and `make lean` on the tagged commit: the finite checks and the Lean axiom report matched the tracked evidence. The archived-state audit passed all 11 checks, including the internal manifest and the Zenodo archive comparison. The deployed Public Work entry links the canonical repository and the version DOI. [Verification](VERIFICATION.md) · [Checks run](https://github.com/jeff-kline/hadamard-subpower-doublings/actions/runs/47465020894) · [Site entry](https://jeff-kline.github.io/#project-hadamard-subpower-doublings) |
+
+| Item | Verified value |
+|---|---|
+| Release | [v0.2.0](https://github.com/jeff-kline/hadamard-subpower-doublings/releases/tag/v0.2.0) at [09eac594d83ba3569c9e0a7911245cb3e52cc196](https://github.com/jeff-kline/hadamard-subpower-doublings/commit/09eac594d83ba3569c9e0a7911245cb3e52cc196) |
+| Version DOI | [10.5281/zenodo.24851448](https://doi.org/10.5281/zenodo.24851448) |
+| All-versions DOI | [10.5281/zenodo.24846997](https://doi.org/10.5281/zenodo.24846997) |
+| Zenodo file | `jeff-kline/hadamard-subpower-doublings-v0.2.0.zip`, 315,908 bytes. [Public record](https://zenodo.org/records/24851448) |
+| SHA-256 | `1920dbd7a4d6b75bc4c06ba4fdc6644b54132c63dc8c1da7d4b94cd7c80eeeff` |
+| Provider MD5 | `939d7406f1d37699fe1f78aeb38db8ac` |
+| Secondary `git archive` | 2 identical builds, SHA-256 `155e589fbcd2763b1d64ceffc1d06f18f5791730b86073b57e33e573c89e8ec4` (not compared with the provider file) |
+| Public Work listing | [Site commit 91d5213](https://github.com/jeff-kline/jeff-kline.github.io/commit/91d5213ad603d70560f9e09e71dc2303fdd42e3d) · [Successful Pages deployment](https://github.com/jeff-kline/jeff-kline.github.io/actions/runs/47465459927) |
+
+Zenodo lists Jeffery Kline as the creator, GPL-3.0 as the licence, and classifies the repository snapshot as software. It dates the record 5 December 2026 in UTC; the tag and title page give the author's local date, 4 December. Its download matched two downloads of GitHub's tag archive byte for byte. The tagged files retain their candidate wording. The default branch gives the active version DOI. The `lean/` directory is licensed under Apache-2.0 within the GPL-3.0-only distribution. [Version history](CORRECTIONS.md)
 
 ## Version 0.1.0
 
-Version 0.1.0 was released, archived and admitted on 4 December 2026 under the project's public research standard. Admission records the release checks below. Independent expert peer review and external certification of correctness remain outstanding. [Public research standard](https://jeff-kline.github.io/posts/research-program/index.html)
+Version 0.1.0 was released, archived and admitted on 4 December 2026.
 
 | Gate | Decision and evidence |
 |---|---|
@@ -22,7 +35,7 @@ Version 0.1.0 was released, archived and admitted on 4 December 2026 under the p
 | A1 · Claims and proof | Pass. The proof uses width $2D^2$ for unequal lengths. Internal reviewers checked the sum, product, iteration, width growth, transfer and interval bound. Independent expert review is pending. [Proof review](audit/review.md) |
 | R1 · Reproducibility and archive | Pass. The exact polynomial Gram and transfer checks matched the tracked evidence, including the one-sign negative control. The public release PDF matched the audited PDF. The archived-state audit passed all 11 checks, including the internal manifest and the Zenodo archive comparison. The deployed Public Work entry links the canonical repository and the version DOI, which resolves to record 24846998. [Verification](VERIFICATION.md) · [Site entry](https://jeff-kline.github.io/#project-hadamard-subpower-doublings) |
 
-## Archived preprint
+## Archived preprint, version 0.1.0
 
 | Item | Verified value |
 |---|---|
