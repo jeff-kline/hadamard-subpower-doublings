@@ -41,6 +41,6 @@ The Lean files in `lean/` are licensed under Apache-2.0 because they include cod
 
 ## Citation
 
-Jeffery Kline. *A subpower bound on the doublings needed for Hadamard orders*. Version 0.2.0, 4 December 2026. [DOI 10.5281/zenodo.24851448](https://doi.org/10.5281/zenodo.24851448)
+Jeffery Kline. *A subpower bound on the doublings needed for Hadamard orders*. Version 0.2.1, 5 December 2026. [DOI 10.5281/zenodo.24867900](https://doi.org/10.5281/zenodo.24867900)
 
 [Citation metadata](CITATION.cff) · [Corrections and version history](CORRECTIONS.md)
