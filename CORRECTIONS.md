@@ -2,7 +2,9 @@
 
 After publication, material changes to the theorem, proof, or priority record should receive a dated explanation, an identifiable version and a link to the affected release. A withdrawal should explain which conclusions are affected. Prior public versions should remain available with their correction notices.
 
-## 5 December 2026 · v0.2.1 (candidate)
+## 5 December 2026 · v0.2.1
+
+Version 0.2.1 was released, archived and admitted after verification of the archive and the updated Public Work listing. The default-branch citation and title page give its version DOI; the tagged files retain their candidate wording. [Tagged release](https://github.com/jeff-kline/hadamard-subpower-doublings/releases/tag/v0.2.1) · [Version DOI](https://doi.org/10.5281/zenodo.24867900) · [Site entry](https://jeff-kline.github.io/#project-hadamard-subpower-doublings)
 
 Version 0.2.1 adds a note at the end of Section 1, and one sentence in the abstract, recording that Kolpakov posted the stronger bound $\tau(m)\leq C\cdot 3^{\log^* m}$ on the day this paper was first released, by an independent method. It adds references to Kolpakov and to Drappeau and Shao. No theorem, lemma, proof or Lean file changed. [Kolpakov, Hexagon 2612.00445](https://hexagonmath.org/abs/2612.00445)
 

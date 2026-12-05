@@ -1,20 +1,35 @@
 # Admission record
 
-Current verdict: ADMITTED for version 0.2.0. Version 0.2.1 is a release candidate and is not yet admitted.
+Current verdict: ADMITTED
 
-Version 0.2.0 was released, archived and admitted on 4 December 2026 under the project's public research standard. It adds a Lean formalization and explicit constants to version 0.1.0; the theorems, lemmas and proofs of version 0.1.0 are unchanged. Admission records the release checks below. Independent expert peer review and external certification of correctness remain outstanding. [Public research standard](https://jeff-kline.github.io/posts/research-program/index.html)
+Version 0.2.1 was released, archived and admitted on 5 December 2026 under the project's public research standard. It adds a note on Kolpakov's same-day stronger bound to version 0.2.0; no theorem, lemma, proof or Lean file changed. Admission records the release checks below. Independent expert peer review and external certification of correctness remain outstanding. [Public research standard](https://jeff-kline.github.io/posts/research-program/index.html)
 
-## Version 0.2.1 candidate
+## Version 0.2.1
 
 Version 0.2.1 adds a note on Kolpakov's same-day bound $\tau(m)\leq C\cdot 3^{\log^* m}$, one sentence in the abstract, and references to Kolpakov and to Drappeau and Shao. The author approved the new sentences on 5 December 2026. The intended DOI route is the GitHub–Zenodo integration used for earlier versions.
 
-| Gate | Candidate status |
+| Gate | Decision and evidence |
 |---|---|
 | P1 · Prior work and credit | Pass. The note credits the stronger same-day result; a rescan on 5 December found no other conflicting work. [Priority record](audit/priority.md) |
 | A1 · Claims and proof | Pass. No theorem, lemma, proof or Lean file changed. The note restates Kolpakov's own statement and makes no claim about his proof. |
-| R1 · Reproducibility and archive | Pending. Continuous integration must pass `make verify` and `make lean` on the candidate commit before the tag. [Verification](VERIFICATION.md) |
+| R1 · Reproducibility and archive | Pass. Continuous integration passed `make verify` and `make lean` on the tagged commit: the finite checks and the Lean axiom report matched the tracked evidence. The archived-state audit passed all 12 checks, including the internal manifest and the Zenodo archive comparison. The deployed Public Work entry links the canonical repository and the version DOI. [Verification](VERIFICATION.md) · [Checks run](https://github.com/jeff-kline/hadamard-subpower-doublings/actions/runs/47542983122) · [Site entry](https://jeff-kline.github.io/#project-hadamard-subpower-doublings) |
+
+| Item | Verified value |
+|---|---|
+| Release | [v0.2.1](https://github.com/jeff-kline/hadamard-subpower-doublings/releases/tag/v0.2.1) at [fb3aaf23d9ca9c9205958a8c9af7cae790f6f1aa](https://github.com/jeff-kline/hadamard-subpower-doublings/commit/fb3aaf23d9ca9c9205958a8c9af7cae790f6f1aa) |
+| Version DOI | [10.5281/zenodo.24867900](https://doi.org/10.5281/zenodo.24867900) |
+| All-versions DOI | [10.5281/zenodo.24846997](https://doi.org/10.5281/zenodo.24846997) |
+| Zenodo file | `jeff-kline/hadamard-subpower-doublings-v0.2.1.zip`, 320,458 bytes. [Public record](https://zenodo.org/records/24867900) |
+| SHA-256 | `fefb7d2f922aa1748ba57b42878ab7125fa2f163f4832185c799a8f16c302340` |
+| Provider MD5 | `9a22deb3210d9e85edd6cf5950a218dd` |
+| Secondary `git archive` | 2 identical builds, SHA-256 `9850a997bfcaafe4f04b7377d09ec91c9e68e91f6c43cd329221ccf9e71d1c0b` (not compared with the provider file) |
+| Public Work listing | [Site commit 7bbf5a7](https://github.com/jeff-kline/jeff-kline.github.io/commit/7bbf5a75e0a72549092e06c3c6f61fdfb41ee044) · [Successful Pages deployment](https://github.com/jeff-kline/jeff-kline.github.io/actions/runs/47548732933) |
+
+Zenodo lists Jeffery Kline as the creator, GPL-3.0 as the licence, and classifies the repository snapshot as software. Its download matched two downloads of GitHub's tag archive byte for byte. The tagged files retain their candidate wording. The default branch gives the active version DOI. The paper is also available under CC BY 4.0. [Version history](CORRECTIONS.md)
 
 ## Version 0.2.0
+
+Version 0.2.0 was released, archived and admitted on 4 December 2026 under the project's public research standard. It adds a Lean formalization and explicit constants to version 0.1.0; the theorems, lemmas and proofs of version 0.1.0 are unchanged. Admission records the release checks below. Independent expert peer review and external certification of correctness remain outstanding. [Public research standard](https://jeff-kline.github.io/posts/research-program/index.html)
 
 | Gate | Decision and evidence |
 |---|---|
