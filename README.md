@@ -2,7 +2,7 @@
 
 Jeffery Kline
 
-**Status: version 0.2.0 admitted 4 December 2026.** Independent expert review is pending. [Tagged preprint](https://github.com/jeff-kline/hadamard-subpower-doublings/releases/tag/v0.2.0) · [Version DOI](https://doi.org/10.5281/zenodo.24851448) · [All versions](https://doi.org/10.5281/zenodo.24846997) · [Admission record](ADMISSION.md)
+**Status: version 0.2.1 release candidate, 5 December 2026.** It adds a note on Kolpakov’s same-day stronger bound to version 0.2.0, which was admitted on 4 December 2026; no theorem or proof changed. Independent expert review is pending. [Version 0.2.0](https://github.com/jeff-kline/hadamard-subpower-doublings/releases/tag/v0.2.0) · [Version 0.2.0 DOI](https://doi.org/10.5281/zenodo.24851448) · [All versions](https://doi.org/10.5281/zenodo.24846997) · [Admission record](ADMISSION.md)
 
 **Later result.** On the same day, Alexander Kolpakov posted a stronger bound using an independent method, $\tau(m)\leq C\cdot 3^{\log^* m}$, where $\log^* m$ counts the base-two logarithms needed to reach 2. His proof writes integers as sums of three numbers with small prime factors (Drappeau and Shao). The theorem and Lean proof here are unchanged. [Kolpakov, Hexagon 2612.00445](https://hexagonmath.org/abs/2612.00445)
 
@@ -37,7 +37,7 @@ The sources screened yielded no earlier statement of this uniform bound. The man
 
 Run `make paper` to rebuild the paper and `make verify` to check the finite examples. Run `make lean` to build the Lean proofs and compare their axiom report with the recorded one; it needs [elan](https://github.com/leanprover/elan) and downloads several gigabytes of Mathlib build files. Continuous integration runs `make lean` on every change to the Lean files. AI assisted with the mathematics, checks, Lean proofs and exposition under the author’s direction. The finite examples test the construction.
 
-The Lean files in `lean/` are licensed under Apache-2.0 because they include code from Mark’s library; see `lean/NOTICE`. The rest of the repository is licensed under GPL-3.0-only.
+The Lean files in `lean/` are licensed under Apache-2.0 because they include code from Mark’s library; see `lean/NOTICE`. The rest of the repository is licensed under GPL-3.0-only. The paper itself (`paper/main.tex` and `paper/main.pdf`) is also available under CC BY 4.0.
 
 ## Citation
 

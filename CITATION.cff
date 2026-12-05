@@ -2,9 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the preprint and its supplementary verification materials."
 title: "A subpower bound on the doublings needed for Hadamard orders"
 type: software
-version: 0.2.0
-doi: "10.5281/zenodo.24851448"
-date-released: 2026-12-04
+version: 0.2.1
 authors:
   - family-names: Kline
     given-names: Jeffery

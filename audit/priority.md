@@ -38,3 +38,7 @@ The aiXiv problem feed returned 13 entries, most recently dated November 29. The
 ## Version 0.2.0 rescan on 4 December 2026
 
 Version 0.2.0 adds a formalization and explicit constants; it makes no new priority claim. GitHub repository searches for "hadamard doublings" and "hadamard asymptotic existence" returned no repositories. Code searches for "paraunitary hadamard" and "asymptotic existence of Hadamard" returned audio code, known sources (including Du and Jiang's repository) and a general survey of the Hadamard conjecture updated on December 4; none states a subpower bound. The aiXiv problem feed's most recent entry remained dated November 29.
+
+## Version 0.2.1 rescan on 5 December 2026
+
+Version 0.2.1 adds a note crediting Kolpakov's same-day bound $\tau(m)\leq C\cdot 3^{\log^* m}$ (Hexagon 2612.00445v2, posted 5 December 2026 04:16 UTC, dated 4 December by its author), found on 5 December. It makes no new priority claim. The Hexagon all-submissions RSS feed (50 items, 4 December 23:15 to 5 December 15:15 UTC) lists two other Hadamard works, on counting partial Hadamard matrices (2612.00499) and a survey of circulant Hadamard matrices (2612.00493); neither concerns $\tau$. GitHub repository search for "hadamard-subpower" recovered this repository and its archived Lean predecessor; a search for "hadamard doublings" returned none. An arXiv API search for Hadamard and asymptotic, sorted by date, returned no work on $\tau$ since 18 November.

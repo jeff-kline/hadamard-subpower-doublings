@@ -11,12 +11,11 @@
 \newcommand{\C}{\mathcal C}
 \title{A subpower bound on the doublings needed for Hadamard orders}
 \author{Jeffery Kline}
-\date{Version 0.2.0, 4 December 2026\\[3pt]
-  \small\href{https://doi.org/10.5281/zenodo.24851448}{DOI 10.5281/zenodo.24851448}}
+\date{Version 0.2.1, 5 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-For odd $m$, let $\tau(m)$ be the fewest times $m$ must be doubled to obtain the order of a real Hadamard matrix. We give an elementary construction proving $\tau(m)\leq\exp(O(\sqrt{\log\log m}))$. In particular, every fixed positive power of $\log m$ eventually exceeds $\tau(m)$. We construct a square binary paraunitary matrix of length $a+b$ and width $2D^2$ from two such matrices of lengths $a,b$ and common dyadic width $D$. A known product construction then absorbs many corrections at that same width. Iterating the two operations and accounting for the width at every level gives the bound. Substituting a cyclic shift into the final polynomial matrix produces the ordinary Hadamard matrix. A Lean formalization proves the theorem and its corollary.
+For odd $m$, let $\tau(m)$ be the fewest times $m$ must be doubled to obtain the order of a real Hadamard matrix. We give an elementary construction proving $\tau(m)\leq\exp(O(\sqrt{\log\log m}))$. In particular, every fixed positive power of $\log m$ eventually exceeds $\tau(m)$. We construct a square binary paraunitary matrix of length $a+b$ and width $2D^2$ from two such matrices of lengths $a,b$ and common dyadic width $D$. A known product construction then absorbs many corrections at that same width. Iterating the two operations and accounting for the width at every level gives the bound. Substituting a cyclic shift into the final polynomial matrix produces the ordinary Hadamard matrix. A Lean formalization proves the theorem and its corollary. A stronger bound, obtained by an independent method, appeared the same day; see the note added in Section~1.
 \end{abstract}
 
 \section{The bound}
@@ -31,6 +30,8 @@ In particular $1+\tau(m)=(\log m)^{o(1)}$ on the odd integers.
 The Lean proof described in Section~\ref{lean} gives $C=26$ for every odd $m\geq4$.
 
 Seberry Wallis, Craigen and Livinskyi obtained bounds logarithmic in the odd multiplier \cite{wallis,craigen,liv}. De Launey proved a positive-density result for each positive coefficient of $\log m$ \cite{delauney}. Du and Jiang gave a uniform logarithmic bound via complementary sequences \cite{du}. Mark obtained $O(\log m/\log\log m)$ by combining sparse multi-base representations with Craigen's construction \cite{mark}. The preceding paper obtained $O(\sqrt{\log m/\log\log m})$ by choosing several factors within the length of a single complementary quadruple \cite{kline}. Its counting bound applies to that specific family of product lengths. Here a completed approximation supplies the correction in the next level. The elementary starting point is the approximation from below by a power of two.
+
+\paragraph{Note added.} On the day this paper was first released, Kolpakov \cite{kolpakov} posted the stronger bound $\tau(m)\leq C\cdot 3^{\log^* m}$, obtained by an independent method, where $\log^* m$ is the number of base-two logarithms needed to bring $m$ down to $2$. His proof writes each length as a sum of three integers with small prime factors, using a theorem of Drappeau and Shao \cite{drappeau}, and recurses on their factors. The theorem, corollary and Lean proof of this paper are unchanged.
 
 \section{Adding and multiplying lengths}
 For a real Laurent polynomial matrix write $U^*(z)=U(z^{-1})^{\mathsf T}$. Let $\C_D$ consist of the positive integers $n$ for which there is a $D\times D$ polynomial matrix
@@ -145,9 +146,11 @@ The formal proof follows Sections~\ref{iter} and~\ref{rep} with a different fina
 \bibitem{craigen} R. Craigen, \href{https://doi.org/10.1016/0097-3165(95)90002-0}{Signed groups, sequences, and the asymptotic existence of Hadamard matrices} (1995).
 \bibitem{das} S. Das, S. Majhi, S. Budi\v{s}in and Z. Liu, \href{https://doi.org/10.1109/TSP.2019.2908137}{A new construction framework for polyphase complete complementary codes with various lengths} (2019).
 \bibitem{delauney} W. de Launey, \href{https://arxiv.org/abs/1003.4001}{On the asymptotic existence of Hadamard matrices}.
+\bibitem{drappeau} S. Drappeau and X. Shao, \href{https://doi.org/10.4064/aa8448-7-2016}{Weyl sums, mean value estimates, and Waring's problem with friable numbers}, Acta Arith. 176 (2016), 249--299.
 \bibitem{du} C. Du and Y. Jiang, \href{https://arxiv.org/abs/2401.15381}{Golay complementary sequences of arbitrary length and asymptotic existence of Hadamard matrices}.
 \bibitem{bos} R.~P. Brent, J.~H. Osborn and W.~D. Smith, \href{https://arxiv.org/abs/1211.3248}{Lower bounds on maximal determinants of $\{+1,-1\}$ matrices via the probabilistic method}.
 \bibitem{kline} J. Kline, \href{https://doi.org/10.5281/zenodo.24842654}{Hadamard orders $2^t m$ with $t=O(\sqrt{\log m/\log\log m})$}, v0.1.0 (2026).
+\bibitem{kolpakov} A. Kolpakov, \href{https://hexagonmath.org/abs/2612.00445}{Hadamard orders in short intervals}, Hexagon 2612.00445 (2026).
 \bibitem{lean4} L. de Moura and S. Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean~4 theorem prover and programming language}, CADE-28, Lecture Notes in Comput. Sci. 12699 (2021).
 \bibitem{liv} I. Livinskyi, \href{https://mspace.lib.umanitoba.ca/server/api/core/bitstreams/46d98169-d70f-4d13-b3c7-a657d0ce68e2/content}{Asymptotic existence of Hadamard matrices}, master's thesis (2012).
 \bibitem{mark} J. Mark, \href{https://aixiv.online/abs/2611.00465}{Sparse multi-base representations and asymptotic existence of Hadamard matrices}, aiXiv:2611.00465 (2026).

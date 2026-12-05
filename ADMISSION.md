@@ -1,8 +1,18 @@
 # Admission record
 
-Current verdict: ADMITTED
+Current verdict: ADMITTED for version 0.2.0. Version 0.2.1 is a release candidate and is not yet admitted.
 
 Version 0.2.0 was released, archived and admitted on 4 December 2026 under the project's public research standard. It adds a Lean formalization and explicit constants to version 0.1.0; the theorems, lemmas and proofs of version 0.1.0 are unchanged. Admission records the release checks below. Independent expert peer review and external certification of correctness remain outstanding. [Public research standard](https://jeff-kline.github.io/posts/research-program/index.html)
+
+## Version 0.2.1 candidate
+
+Version 0.2.1 adds a note on Kolpakov's same-day bound $\tau(m)\leq C\cdot 3^{\log^* m}$, one sentence in the abstract, and references to Kolpakov and to Drappeau and Shao. The author approved the new sentences on 5 December 2026. The intended DOI route is the GitHub–Zenodo integration used for earlier versions.
+
+| Gate | Candidate status |
+|---|---|
+| P1 · Prior work and credit | Pass. The note credits the stronger same-day result; a rescan on 5 December found no other conflicting work. [Priority record](audit/priority.md) |
+| A1 · Claims and proof | Pass. No theorem, lemma, proof or Lean file changed. The note restates Kolpakov's own statement and makes no claim about his proof. |
+| R1 · Reproducibility and archive | Pending. Continuous integration must pass `make verify` and `make lean` on the candidate commit before the tag. [Verification](VERIFICATION.md) |
 
 ## Version 0.2.0
 
