@@ -26,14 +26,25 @@ The sources screened yielded no earlier statement of this uniform bound. The man
 
 [Paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Verification](VERIFICATION.md) · [Review](audit/review.md) · [Lean statement review](audit/lean-fidelity.md)
 
-| Claim | Status |
-|---|---|
-| Doubling, promotion, Lemma 2 (sum), Lemma 3 (delayed product) and the circulant transfer | Proved on paper; machine-checked in Lean |
-| Lemma 4 (approximation) and the exact representation of Section 4 | Proved on paper; machine-checked in Lean |
-| Theorem 1 | Proved on paper with an absolute constant; machine-checked in Lean with $C=26$ for every $m\geq4$ |
-| Corollary 5 | Proved on paper; machine-checked in Lean with $C'=26$ for integers $0\leq y\leq x$, $x\geq4$ |
-| Phoong and Lin’s display requires equal lengths | Proved on paper |
-| Finite examples: five polynomial matrices up to width 128 and a Hadamard matrix of order 24 | Exact computation |
+| Result | Proof in the paper | Formalized in Lean 4 |
+|---|---|---|
+| Theorem 1 | yes | yes, except the sentence $1+\tau(m)=(\log m)^{o(1)}$ |
+| Lemma 2 (sum) | yes | yes |
+| Lemma 3 (delayed product) | yes | yes |
+| Lemma 4 (approximation) | yes | yes |
+| Corollary 5 | yes | yes, except non-integer $x$ or $y$ |
+
+Process-separated AI reviews checked the proofs and certificates; they are not independent expert peer review.
+
+The directory [`lean/`](lean/) holds a Lean 4 formalization with Mathlib. Every formal theorem listed in `lean/SubpowerAudit.lean` depends only on Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`). [Lean README](lean/README.md)
+
+- **Theorem 1.** `Subpower.subpowerBound` and `Subpower.tau_bound` (`lean/Subpower/Statement.lean`) state it for all large odd $m$, with an absolute constant $C$. `subpowerBound_explicit` and `tau_bound_explicit` give $C=26$ for every $m\geq4$; they do not use that $m$ is odd. The sentence $1+\tau(m)=(\log m)^{o(1)}$ is not formalized.
+- **Lemma 2 (sum) and Lemma 3 (delayed product).** `sum_mem` and `prod_mem` in `lean/Subpower/Statement.lean`. `prod_mem` holds for every positive width $D$, not only dyadic $D\geq2$.
+- **Lemma 4 (approximation).** `approxAt_all` and `approx_nat` in `lean/Subpower/Approx.lean`, scaled by $2^{T_i}$ (Lean's length $u$ is the paper's $2^{T_i}P$), for every $b$ and on the closed interval $1\leq y\leq2$.
+- **Corollary 5.** `gap_bound` and `gap_bound_explicit` (`lean/Subpower/Statement.lean`), for natural $x$ and $y$ with $0\leq y\leq x$; `gap_bound_explicit` gives $C'=26$ for every $x\geq4$. The step from integer to real $x$ and $y$ is not formalized; the paper gives the rounding argument.
+- **Steps between the numbered results.** Doubling, promotion, the circulant transfer to a Hadamard order and the exact representation of Section 4 (`double_mem`, `promote_mem`, `hadamardOrder_of_mem`, `rep`, `tree_mem`, `hadamard_of_c`) are also formalized.
+- **From another formalization.** The definitions of a Hadamard order and of $\tau$ are copied from Mark's Lean library (`lean/Subpower/Basic.lean`).
+- **Not formalized.** The sentence in Theorem 1 and the non-integer case of Corollary 5 noted above; the remark, proved in the paper, that Phoong and Lin's display requires equal lengths; and the finite examples (five polynomial matrices up to width 128 and a Hadamard matrix of order 24), checked by exact computation with `make verify`. Lean separately proves, by the paper's construction, that a Hadamard matrix of order 24 exists (`three_mem_eight`, `hadamardOrder_24` in `lean/Subpower/Examples.lean`); it does not check the explicit matrices.
 
 Run `make paper` to rebuild the paper and `make verify` to check the finite examples. Run `make lean` to build the Lean proofs and compare their axiom report with the recorded one; it needs [elan](https://github.com/leanprover/elan) and downloads several gigabytes of Mathlib build files. Continuous integration runs `make lean` on every change to the Lean files. AI assisted with the mathematics, checks, Lean proofs and exposition under the author’s direction. The finite examples test the construction.
 
